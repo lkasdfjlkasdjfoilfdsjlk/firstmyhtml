@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>J의 갤러리</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="logo">J의 갤러리</h1>
+
+    <div class="actions">
+      <input id="searchInput" class="search" type="search" placeholder="검색: 제목·카테고리" />
+      <button id="addPhotoBtn" class="btn primary">+ 사진 추가</button>
+      <button id="addCategoryBtn" class="btn">+ 카테고리 추가</button>
+    </div>
+  </header>
+
+  <section class="toolbar">
+    <div class="filters" id="categoryFilters">
+      <!-- 동적 카테고리 버튼들 -->
+    </div>
+  </section>
+
+  <main class="gallery" id="gallery">
+    <!-- 사진 카드가 렌더링됩니다 -->
+  </main>
+
+  <footer class="app-footer">
+    <span>© 2025 나만의 포토 갤러리</span>
+  </footer>
+
+  <!-- 사진 추가 모달 -->
+  <dialog id="photoDialog" class="modal">
+    <form id="photoForm" method="dialog" class="card">
+      <h2>사진 추가</h2>
+
+      <label class="field">
+        <span>제목</span>
+        <input type="text" id="photoTitle" placeholder="예: 제주도 바다" required />
+      </label>
+
+      <div class="field two-col">
+        <label>
+          <span>이미지 URL</span>
+          <input type="url" id="photoUrl" placeholder="https://example.com/photo.jpg" />
+        </label>
+        <label>
+          <span>또는 파일 업로드</span>
+          <input type="file" id="photoFile" accept="image/*" />
+        </label>
+      </div>
+
+      <div class="field two-col">
+        <label>
+          <span>카테고리</span>
+          <select id="photoCategory"></select>
+        </label>
+        <label>
+          <span>새 카테고리(선택)</span>
+          <input type="text" id="photoNewCategory" placeholder="예: 여행" />
+        </label>
+      </div>
+
+      <div class="preview" id="previewWrap">
+        <img id="previewImg" alt="미리보기" />
+      </div>
+
+      <menu class="modal-actions">
+        <button value="cancel" class="btn">취소</button>
+        <button id="savePhotoBtn" class="btn primary">저장</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <!-- 라이트박스(확대 보기) -->
+  <dialog id="lightbox" class="lightbox">
+    <button class="lightbox-close" aria-label="닫기">✕</button>
+    <img id="lightboxImg" alt="확대 이미지" />
+    <div id="lightboxCaption" class="lightbox-caption"></div>
+  </dialog>
+
+  <template id="photoCardTpl">
+    <article class="photo-card">
+      <div class="thumb-wrap">
+        <img class="thumb" alt="" loading="lazy" decoding="async" />
+      </div>
+      <div class="meta">
+        <h3 class="title"></h3>
+        <div class="chip"></div>
+      </div>
+      <button class="icon-btn delete" title="삭제" aria-label="삭제">✕</button>
+    </article>
+  </template>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
